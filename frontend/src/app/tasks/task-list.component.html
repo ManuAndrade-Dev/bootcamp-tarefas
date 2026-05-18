@@ -1,0 +1,46 @@
+<div class="card">
+  <h2>Lista de Tarefas</h2>
+
+  <div style="display:flex; align-items:center; gap: 12px; margin-bottom: 16px;">
+    <label>Status:</label>
+    <select [(ngModel)]="filtro">
+      <option>Todas</option>
+      <option>Pendente</option>
+      <option>Concluída</option>
+    </select>
+  </div>
+
+  <div *ngIf="mensagem" class="card" style="background:#fff8e1; color:#333;">
+    {{ mensagem }}
+  </div>
+
+  <table *ngIf="filtrarTarefas().length > 0; else semTarefas">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Status</th>
+        <th>Data de Criação</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let tarefa of filtrarTarefas()">
+        <td>{{ tarefa.titulo }}</td>
+        <td>
+          <span [ngClass]="{'status-badge': true, 'status-pendente': tarefa.status === 'Pendente', 'status-concluida': tarefa.status === 'Concluída'}">
+            {{ tarefa.status }}
+          </span>
+        </td>
+        <td>{{ tarefa.dataCriacao | date: 'medium' }}</td>
+        <td>
+          <button class="secondary" (click)="editar(tarefa.id)">Editar</button>
+          <button class="danger" (click)="excluir(tarefa.id)">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #semTarefas>
+    <p>Não há tarefas cadastradas no momento.</p>
+  </ng-template>
+</div>

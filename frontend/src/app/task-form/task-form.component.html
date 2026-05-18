@@ -1,0 +1,24 @@
+<div class="card">
+  <h2>{{ editando ? 'Editar Tarefa' : 'Nova Tarefa' }}</h2>
+
+  <div *ngIf="mensagem" class="card" style="background:#fff8e1; color:#333;">
+    {{ mensagem }}
+  </div>
+
+  <form (ngSubmit)="salvar()">
+    <label for="titulo">Título</label>
+    <input id="titulo" type="text" [(ngModel)]="tarefa.titulo" name="titulo" required />
+
+    <label for="descricao">Descrição</label>
+    <textarea id="descricao" [(ngModel)]="tarefa.descricao" name="descricao" rows="4"></textarea>
+
+    <label for="status">Status</label>
+    <select id="status" [(ngModel)]="tarefa.status" name="status">
+      <option>Pendente</option>
+      <option>Concluída</option>
+    </select>
+
+    <button class="primary" type="submit">Salvar</button>
+    <button class="secondary" type="button" (click)="router.navigate(['/'])">Cancelar</button>
+  </form>
+</div>
